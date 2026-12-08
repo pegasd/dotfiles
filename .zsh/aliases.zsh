@@ -46,7 +46,7 @@ alias pfb="${p_bin} filebucket --local"
 #alias patnoop="${p_run} --enable && ${p_run} --noop && ${p_run} --disable"
 
 # Ansible
-alias anplay='time ansible-playbook --diff'
+alias anplay='time PYTHONWARNINGS="${PYTHONWARNINGS:+${PYTHONWARNINGS},}ignore:DSA is deprecated:Warning:ansible._internal._ssh._ssh_agent" ansible-playbook --diff'
 
 # Update dotfiles
 updotfiles()
