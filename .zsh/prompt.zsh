@@ -13,8 +13,10 @@ CUR_DIR_COLOR="$pr_yellow"
 case ${HOST%%.*} in
   simensis) HOST_COLOR="$pr_green" ;;
   lupus) HOST_COLOR="$pr_yellow" ;;
-  adustus) HOST_COLOR="$pr_magenta" ;;
-  edwardii) HOST_COLOR="$pr_lmagenta" ;;
+  adustus) HOST_COLOR="$pr_periwinkle" ;;
+  edwardii) HOST_COLOR="$pr_steel" ;;
+  dirus) HOST_COLOR="$pr_electric_blue" ;;
+  dingo) HOST_COLOR="$pr_apricot" ;;
   *) HOST_COLOR="$pr_cyan" ;;
 esac
 

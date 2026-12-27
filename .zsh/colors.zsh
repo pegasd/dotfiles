@@ -25,4 +25,10 @@ for color in black red green yellow blue magenta cyan white; do
   eval pr_l$color='%{[1m$fg[$color]%}'
 done
 
+# TrueColor prompt accents
+pr_periwinkle='%F{#A6A1FF}'
+pr_steel='%F{#B7C7DA}'
+pr_electric_blue='%F{#40B6FF}'
+pr_apricot='%F{#FFAE70}'
+
 pr_reset="%{$reset_color%}"
