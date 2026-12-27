@@ -27,8 +27,8 @@ do
 done
 
 # Additional files
-for ZSH_EXTRA_CONFIG in $(ls ~/.zsh/*.zsh); do
-  . ${ZSH_EXTRA_CONFIG}
+for ZSH_EXTRA_CONFIG in ~/.zsh/*.zsh(N); do
+  . "$ZSH_EXTRA_CONFIG"
 done
 
 # Options
