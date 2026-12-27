@@ -56,8 +56,21 @@
     },
     {
       "type": "disk",
+      "condition": { "!system": "Linux" },
       "folders": "/",
-      "key": ""
+      "key": " {mountpoint}"
+    },
+    {
+      "type": "disk",
+      "condition": { "system": "Linux" },
+      "hideFolders": ["/efi", "/boot", "/boot/*", "/var"],
+      "key": "lua:local d = ...; return ' ' .. (d.mountFrom:match('^/dev/mmcblk') and 'SD' or d.mountpoint)"
+    },
+    {
+      "type": "zpool",
+      "condition": { "system": "FreeBSD" },
+      "key": " {name}",
+      "format": "{size-allocated} / {size-total} ({allocated-percentage}) - ZFS {state}"
     },
     {
       "type": "display",
