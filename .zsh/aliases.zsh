@@ -51,13 +51,18 @@ alias anplay='time PYTHONWARNINGS="${PYTHONWARNINGS:+${PYTHONWARNINGS},}ignore:D
 # Update dotfiles
 updotfiles()
 {
-  git -C ~/.dotfiles pull
-  rsync -r ~/.dotfiles/ ~ --exclude=.git --exclude=LICENSE --exclude=*.md
+  local -a excludes=(--exclude=.git --exclude=LICENSE '--exclude=*.md')
+  git -C ~/.dotfiles pull --ff-only || return 1
+  if [[ -f /etc/steamos-release ]]; then
+    (cd ~/.dotfiles && rsync -rR .zshrc .zsh .vimrc .vim .config/fastfetch/config.jsonc ~/) || return 1
+  else
+    rsync -r "${excludes[@]}" ~/.dotfiles/ ~/ || return 1
+  fi
 
-  if [ -d ~/.dotfiles-private ]
+  if [ -d ~/.private-dotfiles ]
   then
-    git -C ~/.dotfiles-private pull
-    rsync -r ~/.dotfiles-private/ ~ --exclude=.git --exclude=LICENSE --exclude=*.md
+    git -C ~/.private-dotfiles pull --ff-only || return 1
+    rsync -r "${excludes[@]}" ~/.private-dotfiles/ ~/ || return 1
   fi
 
   source ~/.zshrc

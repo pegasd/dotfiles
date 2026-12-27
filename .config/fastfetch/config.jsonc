@@ -1,7 +1,6 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
-    "source": "apple",
     "padding": {
       "right": 4,
       "top": 1
@@ -27,12 +26,12 @@
     "break",
     {
       "type": "os",
-      "key": ""
+      "key": ""
     },
     {
       "type": "kernel",
       "format": "{sysname} {release}",
-      "key": ""
+      "key": ""
     },
     {
       "type": "uptime",
